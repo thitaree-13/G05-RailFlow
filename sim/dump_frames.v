@@ -37,7 +37,7 @@ module tb_frames;
                   .time_left(8'd73), .hearts(2'd2), .cd_num(2'd3), .end_win(`FRAME != 6), .trains_left(5'd9),
                   .next_info({1'b1, 2'd1, 3'd2, 1'b0, 1'b1, 2'd0, 3'd0, 1'b1}),
                   .score_bcd(32'h00012345), .best_bcd(32'h00098760),
-                  .end_retry(`FRAME == 6), .bad_count(2'd1),
+                  .end_retry(`FRAME == 6), .bad_count(2'd1), .sw_fast(`FRAME == 0),
                   .hud_on(hud_on), .hud_dim(hud_dim), .hud_rgb(hud_rgb));
     wire [3:0] r, g, b; wire hs, vs;
     renderer ren (.clk(clk), .rst(rst), .pix_ce(pix_ce), .hcount(hc), .vcount(vc), .video_on(1'b1), .hsync(1'b1),

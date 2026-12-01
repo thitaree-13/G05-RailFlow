@@ -27,7 +27,7 @@ Clearing a level adds 10 per second left and 100 per heart. The best end score s
 | PLAY | BTNU / BTND / BTNL / BTNR | move the cursor to the nearest point (or entry) in that direction |
 | PLAY | BTNC | switch the point / release the waiting train under the cursor |
 | PLAY | SW14 up | pause |
-| PLAY | SW15 up | speed x2 (trains and timer) |
+| PLAY | SW15 up | speed x2 (trains and timer); the HUD bar shows X2 |
 | PAUSE | SW14 down | resume after a 3-2-1 countdown (SW14 up again = back to pause) |
 | PAUSE | BTND | quit to menu |
 | END | BTNC | back to menu (next level preselected after a clear; after ALL CLEAR the menu is back at level 1 and the next start is a new run) |

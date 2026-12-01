@@ -43,7 +43,7 @@ Flow: MENU -> (RULES if level 1) -> PLAY <-> PAUSE/COUNTDOWN -> END -> MENU or r
 | PLAY | SW14 up | PAUSE (level-sensitive) |
 | PAUSE | SW14 down | COUNTDOWN 3-2-1; SW14 up during countdown = back to PAUSE |
 | PAUSE | BTND | quit to MENU |
-| PLAY | SW15 up | speed x2 (trains and timer) |
+| PLAY | SW15 up | speed x2 (trains and timer); HUD shows `X2` |
 | END | BTNC | win -> MENU with next level; ALL CLEAR -> MENU at level 1, next start is a new run; TRY AGAIN -> replay same level; GAME OVER -> MENU |
 | any | CPU_RESET | new game: level 1, score 0, hearts 3, MENU (BEST is kept) |
 
@@ -82,7 +82,7 @@ Up to 6 trains on screen. Control items are numbered in reading order (row, then
 
 - VGA 640 x 480 @ 60 Hz, 12-bit colour.
 - HUD bar: LEVEL, TIME (red when <= 10 s), LEFT (trains left), 3 hearts with X marks under them,
-  NEXT = colours of the next 2 trains.
+  yellow `X2` between the hearts and NEXT while SW15 is up (x 358, y 25, scale 2), NEXT = colours of the next 2 trains.
 - Points: the outer 12 px of the branch the point is set to glow (rail `FFA`, sleepers `FD3`);
   the other branch is drawn cut (grass + dim sleepers `473`). The selected point blinks
   (frame bit 4) and its glow extends 12 px into the next tile.

@@ -316,6 +316,7 @@ module railflow_top #(
         .best_bcd    (best_bcd),
         .end_retry   (end_retry),
         .bad_count   (bad_count),
+        .sw_fast     (sw_fast),
         .hud_on      (hud_on),
         .hud_dim     (hud_dim),
         .hud_rgb     (hud_rgb)

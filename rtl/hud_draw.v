@@ -33,6 +33,7 @@ module hud_draw (
     input  wire [31:0]  best_bcd,    // 8 BCD digits of the best score (MENU)
     input  wire         end_retry,   // END is TRY AGAIN
     input  wire [1:0]   bad_count,   // wrong-station marks (0..2)
+    input  wire         sw_fast,     // SW15 up: show X2 in the HUD bar
     output wire         hud_on,      // this pixel belongs to HUD / pop-up / MENU
     output wire         hud_dim,     // darken the field under a pop-up
     output wire [11:0]  hud_rgb
@@ -72,6 +73,7 @@ module hud_draw (
         `TXT( 66, 30, 1, `STR_V_LEVEL, `LEN_V_LEVEL, `C_YELLOW, !s_full)
         `TXT(130, 30, 1, `STR_V_TIME,  `LEN_V_TIME,  (time_left <= 10) ? `C_STN0 : `C_YELLOW, !s_full)
         `TXT(194, 30, 1, `STR_V_LEFT,  `LEN_V_LEFT,  `C_YELLOW, !s_full)
+        `TXT(358, 25, 1, `STR_HELP3 + 11, 2,         `C_YELLOW, !s_full && sw_fast)   // "X2" = last 2 chars of "SW15 SPEED X2"
         `TXT(420, 27, 0, `STR_NEXT,    `LEN_NEXT,    `C_LABEL,  !s_full)
         `TXT(474, 27, 0, `STR_N0,      `LEN_N0,      `C_WHITE,  !s_full && nx0[6])
         `TXT(546, 27, 0, `STR_N1,      `LEN_N1,      `C_WHITE,  !s_full && nx1[6])
