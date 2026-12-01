@@ -1,0 +1,9 @@
+build/
+sim/build/
+sim/results/*.vcd
+*.jou
+*.log
+!sim/results/*.log
+.Xil/
+__pycache__/
+.DS_Store

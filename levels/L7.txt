@@ -1,0 +1,27 @@
+time 120  trains 16  gap 8  gated 1  express 1
+..T.......H......T..
+E---P---M----------0
+....|...|...........
+....|...P----------1
+....|...|.......T...
+E---M-M-P---P------2
+......|.....|.......
+3-----+-----P.......
+......|.....|....T..
+E-----P-----M------4
+....................
+....................
+....................
+E0 col 0 row 1 dir E
+E1 col 0 row 5 dir E
+E2 col 0 row 9 dir E
+P0 col 4 row 1 trunk W turn R
+M0 col 8 row 1 trunk E turn L
+P1 col 8 row 3 trunk S turn R
+M1 col 4 row 5 trunk E turn R
+M2 col 6 row 5 trunk E turn L
+P2 col 8 row 5 trunk W turn L
+P3 col 12 row 5 trunk W turn R
+P4 col 12 row 7 trunk N turn R
+P5 col 6 row 9 trunk W turn L
+M3 col 12 row 9 trunk E turn R
