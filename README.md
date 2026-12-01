@@ -7,8 +7,8 @@ Trains enter the map from tunnels; the player switches points and releases waiti
 that every train reaches the station of its own colour before time runs out. Crashes cost a
 heart (3 per game), and the score is shown on the 7-segment display.
 
-> Status: **starter skeleton** - every module is a stub with its final port list. See the
-> task list (T-xx) in the spec. This README is completed in T-45.
+> Status: all modules written; 13/13 testbenches pass in simulation. Not yet run on the board.
+> Rules and requirements: `docs/SPEC.md`. Working with Claude: `CLAUDE.md`.
 
 ## Rules
 
@@ -85,7 +85,7 @@ Manager. Check `build/reports/timing.txt` for WNS >= 0.
 
 | Member | Modules |
 | --- | --- |
-| Thitaree | game_fsm, score_unit, sevenseg |
+| Thitaree | game_fsm, score_unit, sevenseg, bin2bcd |
 | Nattaya | level_rom, spawner, train_ctrl, level maps |
 | Napassanan | control_unit, event_detect, hud_draw, sprites |
 | Purapong | btn_input, vga_sync, renderer, top, constraints |
