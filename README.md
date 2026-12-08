@@ -39,11 +39,18 @@ Clearing a level adds 10 per second left and 100 per heart. The best end score s
 rtl/          Verilog, one module per file; railflow_pkg.vh holds every shared constant
 mem/          .mem ROM images (generated - do not edit by hand)
 levels/       L1.txt ... L7.txt level maps (ASCII)
-tools/        build_levels.py, make_sprites.py, check_ports.py, build.tcl, ppm2png.py
-sim/          tb_*.v testbenches, run_all.sh, results/ (PASS logs for the report)
+tools/        build_levels.py, make_sprites.py, check_ports.py, build.tcl, vsim.py, frame2png.py, make_web.py
+sim/          tb_*.v testbenches, run_all.sh, dump_frames.v (screenshots)
 constraints/  nexys_a7.xdc
-docs/         spec exports, BUGS.md, images for the report
+web/          playable browser version built from the same .mem files (railflow_play.html)
+docs/         SPEC.md, BUGS.md, block diagram, screen captures, proposal
 ```
+
+## Play in a browser (no board, no tools)
+
+Open `web/railflow_play.html` in any browser. Keys: arrows = BTNU/D/L/R, Space or Enter = BTNC,
+P = SW14 pause, F = SW15 speed x2, R = CPU_RESET. The browser version reads the same ROM files as
+the Verilog and was checked pixel for pixel against the simulated VGA frames.
 
 ## Simulate (no board needed)
 
@@ -67,7 +74,8 @@ Screenshots without a board (about 5 minutes per frame in vsim, seconds in Icaru
 
 ```
 cd mem && python3 ../tools/vsim.py tb_frames ../sim/dump_frames.v ../rtl/*.v -I ../rtl -D FRAME=0
-python3 ../tools/frame2png.py frame.hex ../docs/frame_play.png   # FRAME 0 PLAY, 1 PAUSE, 2 MENU, 3 END, 4 PLAY blink phase
+python3 ../tools/frame2png.py frame.hex ../docs/frames/frame_play.png
+# FRAME 0 PLAY, 1 PAUSE, 2 MENU, 3 END, 4 PLAY blink phase, 5 ALL CLEAR, 6 TRY AGAIN, 7 RULES
 ```
 
 New testbench: copy `sim/template_tb.v` to `sim/tb_<module>.v`.
@@ -92,6 +100,11 @@ Manager. Check `build/reports/timing.txt` for WNS >= 0.
 
 ## References
 
-- Digilent Nexys A7 reference manual and master XDC (pin assignments).
-- Gameplay ideas only (no code or assets): train / traffic routing puzzle games.
-- Add every other source here (fonts, code snippets) with what was taken from it.
+- Digilent, Nexys A7 Reference Manual and Nexys-A7-100T master XDC (pin assignments, VGA and 7-segment wiring).
+- VGA 640x480 @ 60 Hz timing (25.175 MHz class pixel clock; 800 x 525 total, negative sync).
+- Gameplay ideas only, no code or assets taken: *Control the Traffic in the City* and *Traffic Car Escape!*
+  (routing vehicles to matching exits by switching junctions).
+- Double dabble (shift-and-add-3) binary-to-BCD algorithm; 16-bit Galois/Fibonacci LFSR (x^16 + x^14 + x^13 + x^11 + 1).
+- All font glyphs and sprites were drawn by the team in `tools/make_sprites.py`.
+- AI assistance (Claude) was used for code review, testbench ideas and documentation; every module was
+  checked by its owner with the testbenches in `sim/`.
