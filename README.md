@@ -7,7 +7,7 @@ Trains enter the map from tunnels; the player switches points and releases waiti
 that every train reaches the station of its own colour before time runs out. Crashes cost a
 heart (3 per game), and the score is shown on the 7-segment display.
 
-> Status: all modules written; 13/13 testbenches pass in simulation. Not yet run on the board.
+> Status: all modules written; 13/13 testbenches pass in simulation. Built in Vivado and run on the Nexys A7 board.
 > Rules and requirements: `docs/SPEC.md`.
 
 ## Rules
