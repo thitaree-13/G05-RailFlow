@@ -16,7 +16,6 @@ heart (3 per game), and the score is shown on the 7-segment display.
 
 - Digilent Nexys A7-100T board, a micro-USB cable, a VGA cable and a VGA monitor
 - Xilinx Vivado (tested flow: `tools/build.tcl`, part `xc7a100tcsg324-1`)
-- Python 3 only if you change the level maps or sprites (standard library only)
 
 ### Build the bitstream
 
@@ -43,16 +42,6 @@ to `rtl/`, set `railflow_top` as top, then click Generate Bitstream.
    and choose `railflow_top.bit`.
 3. The menu appears on the monitor. Press BTNC to start (see Controls below).
 4. Press CPU_RESET at any time for a new game.
-
-### Rebuild the ROM files (only after editing levels or sprites)
-
-```
-python3 tools/build_levels.py    # levels/L*.txt -> mem/map.mem, ctl.mem, ent.mem, hdr.mem
-python3 tools/make_sprites.py    # sprites and font -> mem/sprite.mem, font.mem, str.mem, rtl/hud_strings.vh
-python3 tools/make_web.py        # refresh web/railflow_play.html from the new .mem files
-```
-
-Then build the bitstream again.
 
 ## Rules
 
