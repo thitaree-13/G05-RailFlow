@@ -10,6 +10,50 @@ heart (3 per game), and the score is shown on the 7-segment display.
 > Status: all modules written; 13/13 testbenches pass in simulation. Built in Vivado and run on the Nexys A7 board.
 > Rules and requirements: `docs/SPEC.md`.
 
+## How to build and run
+
+### What you need
+
+- Digilent Nexys A7-100T board, a micro-USB cable, a VGA cable and a VGA monitor
+- Xilinx Vivado (tested flow: `tools/build.tcl`, part `xc7a100tcsg324-1`)
+- Python 3 only if you change the level maps or sprites (standard library only)
+
+### Build the bitstream
+
+From the repository root:
+
+```
+vivado -mode batch -source tools/build.tcl
+```
+
+The script makes a Vivado project in `build/`, adds `rtl/*.v`, `rtl/*.vh`, `mem/*.mem` and
+`constraints/nexys_a7.xdc`, then runs synthesis, implementation and bitstream generation.
+
+- Bitstream: `build/railflow.runs/impl_1/railflow_top.bit`
+- Reports: `build/reports/` (check `timing.txt` for WNS >= 0)
+
+Using the Vivado GUI instead: create an RTL project for `xc7a100tcsg324-1`, add every file in
+`rtl/` and `mem/` as design sources, add `constraints/nexys_a7.xdc`, set the include directory
+to `rtl/`, set `railflow_top` as top, then click Generate Bitstream.
+
+### Run on the board
+
+1. Connect the VGA monitor to the board's VGA port and the board to the PC with USB.
+2. Turn the board on and open Vivado Hardware Manager: Open target -> Auto Connect -> Program device,
+   and choose `railflow_top.bit`.
+3. The menu appears on the monitor. Press BTNC to start (see Controls below).
+4. Press CPU_RESET at any time for a new game.
+
+### Rebuild the ROM files (only after editing levels or sprites)
+
+```
+python3 tools/build_levels.py    # levels/L*.txt -> mem/map.mem, ctl.mem, ent.mem, hdr.mem
+python3 tools/make_sprites.py    # sprites and font -> mem/sprite.mem, font.mem, str.mem, rtl/hud_strings.vh
+python3 tools/make_web.py        # refresh web/railflow_play.html from the new .mem files
+```
+
+Then build the bitstream again.
+
 ## Rules
 
 Clear all 7 levels in one run for the highest total score. Right station +100, wrong station -50.
@@ -80,15 +124,6 @@ python3 ../tools/frame2png.py frame.hex ../docs/frames/frame_play.png
 
 New testbench: copy `sim/template_tb.v` to `sim/tb_<module>.v`.
 
-## Build for the board (lab PC with Vivado)
-
-```
-vivado -mode batch -source tools/build.tcl
-```
-
-Bitstream: `build/railflow.runs/impl_1/railflow_top.bit`. Program it from Vivado Hardware
-Manager. Check `build/reports/timing.txt` for WNS >= 0.
-
 ## Team
 
 | Member | Modules |
@@ -98,13 +133,23 @@ Manager. Check `build/reports/timing.txt` for WNS >= 0.
 | Napassanan | control_unit, event_detect, hud_draw, sprites |
 | Purapong | btn_input, vga_sync, renderer, top, constraints |
 
-## References
+## Third-party code and credits
 
-- Digilent, Nexys A7 Reference Manual and Nexys-A7-100T master XDC (pin assignments, VGA and 7-segment wiring).
-- VGA 640x480 @ 60 Hz timing (25.175 MHz class pixel clock; 800 x 525 total, negative sync).
+RailFlow contains no third-party code: every Verilog module, testbench, Python tool and the web
+version was written by the team. No Vivado IP cores (clock wizard, block RAM generator, etc.) are used;
+ROMs are inferred from `$readmemh` and the pixel clock enable is divided from the 100 MHz clock in `rtl/`.
+The Python tools use only the Python standard library.
+
+Sources we used and credit:
+
+- Digilent, *Nexys A7 Reference Manual* and the *Nexys-A7-100T master XDC*: the pin assignments in
+  `constraints/nexys_a7.xdc` are copied from the master XDC (only the pins RailFlow uses).
+- VGA 640x480 @ 60 Hz timing standard (800 x 525 total, negative sync) for `rtl/vga_sync.v`.
+- Double dabble (shift-and-add-3) binary-to-BCD algorithm for `rtl/bin2bcd.v`.
+- 16-bit LFSR (x^16 + x^14 + x^13 + x^11 + 1) for random train order in `rtl/spawner.v`.
 - Gameplay ideas only, no code or assets taken: *Control the Traffic in the City* and *Traffic Car Escape!*
   (routing vehicles to matching exits by switching junctions).
-- Double dabble (shift-and-add-3) binary-to-BCD algorithm; 16-bit Galois/Fibonacci LFSR (x^16 + x^14 + x^13 + x^11 + 1).
 - All font glyphs and sprites were drawn by the team in `tools/make_sprites.py`.
+- Icarus Verilog / EDA Playground were used to run the testbenches.
 - AI assistance (Claude) was used for code review, testbench ideas and documentation; every module was
   checked by its owner with the testbenches in `sim/`.
